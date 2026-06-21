@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e8" />
+    <meta name="description" content="A simple forbidden-word game for English learners." />
+    <title>Forbidden — The word game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="logo" href="./" aria-label="Forbidden home">
+        <span class="logo-mark">F!</span>
+        <span>FORBIDDEN</span>
+      </a>
+      <span class="header-note">Say it without saying it.</span>
+    </header>
+
+    <main>
+      <section class="setup-panel" id="setup" aria-labelledby="setup-title">
+        <p class="eyebrow">ENGLISH WORD GAME</p>
+        <h1 id="setup-title">Choose your<br /><em>challenge.</em></h1>
+        <p class="intro">Describe the main word without using any of the five forbidden words. Pick one or more levels to begin.</p>
+
+        <fieldset class="difficulty-grid">
+          <legend class="sr-only">Choose difficulty</legend>
+          <label class="difficulty easy">
+            <input type="checkbox" name="difficulty" value="easy" checked />
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="difficulty-number">01</span>
+            <strong>Easy</strong>
+            <small>Everyday words</small>
+          </label>
+          <label class="difficulty medium">
+            <input type="checkbox" name="difficulty" value="medium" />
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="difficulty-number">02</span>
+            <strong>Medium</strong>
+            <small>Think a little</small>
+          </label>
+          <label class="difficulty hard">
+            <input type="checkbox" name="difficulty" value="hard" />
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="difficulty-number">03</span>
+            <strong>Hard</strong>
+            <small>Push your English</small>
+          </label>
+        </fieldset>
+
+        <p class="warning" id="warning" role="alert" hidden>Please select at least one level.</p>
+        <button class="primary-button" id="start" type="button">
+          Start session <span aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <section class="game-panel" id="game" aria-live="polite" hidden>
+        <div class="game-topbar">
+          <button class="text-button" id="restart" type="button">← Levels</button>
+          <span class="session-label"><i></i> Session active</span>
+        </div>
+
+        <article class="game-card">
+          <div class="card-heading">
+            <span class="card-kicker">DESCRIBE THIS</span>
+            <span class="level-badge" id="level-badge"></span>
+          </div>
+          <h2 id="word"></h2>
+          <div class="forbidden-box">
+            <div class="forbidden-title">
+              <span>DON'T SAY</span>
+              <span class="no-symbol" aria-hidden="true">⊘</span>
+            </div>
+            <ul id="forbidden-list"></ul>
+          </div>
+        </article>
+
+        <button class="primary-button next-button" id="next" type="button">
+          Next word <span aria-hidden="true">→</span>
+        </button>
+        <p class="keyboard-hint">No timer. No score. Take your time.</p>
+      </section>
+    </main>
+
+    <footer><span>PLAY FAIR</span><span>•</span><span>HAVE FUN</span></footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

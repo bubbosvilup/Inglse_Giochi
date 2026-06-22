@@ -1,5 +1,6 @@
 import { createSession, nextCard } from "./game.js";
 import { cards } from "./words.js";
+import { createWordTimer } from "./timer.js";
 
 const setup = document.querySelector("#setup");
 const game = document.querySelector("#game");
@@ -10,8 +11,28 @@ const warning = document.querySelector("#warning");
 const word = document.querySelector("#word");
 const levelBadge = document.querySelector("#level-badge");
 const forbiddenList = document.querySelector("#forbidden-list");
+const timedMode = document.querySelector("#timed-mode");
+const sessionStatus = document.querySelector("#session-status");
+const sessionHint = document.querySelector("#session-hint");
+const timeUp = document.querySelector("#time-up");
 
 let session;
+let isTimed = false;
+
+const wordTimer = createWordTimer({
+  onTick(seconds) {
+    sessionStatus.textContent = `${seconds}s remaining`;
+  },
+  onExpire() {
+    timeUp.hidden = false;
+    nextButton.disabled = true;
+  },
+  onAdvance() {
+    timeUp.hidden = true;
+    nextButton.disabled = false;
+    showNextCard();
+  },
+});
 
 function selectedLevels() {
   return [...document.querySelectorAll('input[name="difficulty"]:checked')].map(
@@ -42,8 +63,11 @@ function renderCard() {
 }
 
 function showNextCard() {
+  timeUp.hidden = true;
+  nextButton.disabled = false;
   session = nextCard(session);
   renderCard();
+  if (isTimed) wordTimer.start();
 }
 
 startButton.addEventListener("click", () => {
@@ -54,6 +78,10 @@ startButton.addEventListener("click", () => {
   }
 
   warning.hidden = true;
+  isTimed = timedMode.checked;
+  sessionHint.textContent = isTimed
+    ? "60 seconds per word. No score."
+    : "No timer. No score. Take your time.";
   session = createSession(cards, levels);
   showNextCard();
   setup.hidden = true;
@@ -64,6 +92,9 @@ startButton.addEventListener("click", () => {
 nextButton.addEventListener("click", showNextCard);
 
 restartButton.addEventListener("click", () => {
+  wordTimer.stop();
+  timeUp.hidden = true;
+  sessionStatus.textContent = "Session active";
   game.hidden = true;
   setup.hidden = false;
   startButton.focus();

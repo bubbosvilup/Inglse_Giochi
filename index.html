@@ -52,6 +52,15 @@
           </label>
         </fieldset>
 
+        <label class="timed-mode">
+          <span>
+            <strong>Timed mode</strong>
+            <small>60 seconds per word</small>
+          </span>
+          <input id="timed-mode" type="checkbox" />
+          <span class="toggle" aria-hidden="true"></span>
+        </label>
+
         <p class="warning" id="warning" role="alert" hidden>Please select at least one level.</p>
         <button class="primary-button" id="start" type="button">
           Start session <span aria-hidden="true">↗</span>
@@ -61,7 +70,7 @@
       <section class="game-panel" id="game" aria-live="polite" hidden>
         <div class="game-topbar">
           <button class="text-button" id="restart" type="button">← Levels</button>
-          <span class="session-label"><i></i> Session active</span>
+          <span class="session-label"><i></i> <span id="session-status">Session active</span></span>
         </div>
 
         <article class="game-card">
@@ -82,11 +91,17 @@
         <button class="primary-button next-button" id="next" type="button">
           Next word <span aria-hidden="true">→</span>
         </button>
-        <p class="keyboard-hint">No timer. No score. Take your time.</p>
+        <p class="keyboard-hint" id="session-hint">No timer. No score. Take your time.</p>
       </section>
     </main>
 
-    <footer><span>PLAY FAIR</span><span>•</span><span>HAVE FUN</span></footer>
+    <div class="time-up" id="time-up" aria-live="assertive" hidden>
+      <span aria-hidden="true">×</span>
+      <strong>TIME'S UP</strong>
+      <small>Next word in 5 seconds</small>
+    </div>
+
+    <footer><span>PLAY FAIR</span><span>•</span><span>HAVE FUN</span><span>•</span><span class="signature">@bubbosviluppa</span></footer>
     <script type="module" src="./app.js"></script>
   </body>
 </html>
